@@ -15,22 +15,45 @@ class DatabaseConnection {
   private connected: boolean = false;
 
   // Constructor privado para evitar instancias directas
-  private constructor() {}
+  private constructor() {
+    
+  }
 
   // Método estático para obtener la instancia única
   public static getInstance(): DatabaseConnection {
     // Completar: implementar el patrón Singleton
-    throw new Error('Method not implemented.');
+    //no vale usar el this.instance ya que estamos dentro de un metodo static
+    if(!DatabaseConnection.instance){
+
+      DatabaseConnection.instance = new DatabaseConnection();
+      console.log('\nconectado a la base de datos');
+      
+    }
+    return DatabaseConnection.instance;
+    
   }
 
   // Método para conectar a la base de datos
   public connect(): void {
     // Completar: si no está conectado, mostrar mensaje de conexión
+    if(!this.connected){
+      this.connected = true;
+      console.log('Conectado correctamente');
+    }else {
+      console.log('ya existe una conexion');
+    }
   }
 
   // Método para desconectar de la base de datos
   public disconnect(): void {
     // Completar: desconectar y mostrar mensaje de desconexión
+    if(this.connected) {
+      this.connected = false;
+      console.log('Desconectado correctamente');
+    } else {
+      console.log('ya esta desconectado');
+    }
+    
   }
 }
 
@@ -42,6 +65,7 @@ function main() {
   const db2 = DatabaseConnection.getInstance();
   db2.connect(); // Debería mostrar que ya existe una conexión activa
 
+  // si comparamos dos objetos aun que sean iguales( {} === {} ), va a decir que es false ya que no hay manera de comparar que los dos objetos son iguales ya que apuntan a posiciones de memoria diferentes 
   console.log('Son iguales:', db1 === db2); // Debería mostrar true
 
   db1.disconnect(); // Debería cerrar la conexión
