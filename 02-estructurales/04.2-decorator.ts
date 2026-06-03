@@ -23,27 +23,31 @@ interface Character {
 // TODO: Implementar la interfaz Character
 class BasicCharacter implements Character {
   getDescription(): string {
-    return 'Personaje básico';
+    return 'Personaje basico';
   }
-
-  getStats(): { attack: number; defense: number } {
-    return { attack: 10, defense: 10 };
+  getStats(): { attack: number; defense: number; } {
+    return {attack:10, defense:10};
   }
 }
 
 // 3. Clase Decoradora CharacterDecorator
 // Actúa como base para los decoradores específicos
 abstract class CharacterDecorator implements Character {
+  // Protected para que las clases hijas puedan acceder a la propiedad
+  // Private no permitiría que las clases hijas accedan a la propiedad
+  // TODO: Definir la propiedad protected character de tipo Character
   protected character: Character;
-
-  constructor(character: Character) {
+  // TODO: Definir el constructor que recibe un personaje de tipo Character
+  constructor(character: Character){
     this.character = character;
   }
-
+  // TODO: Implementar los métodos de la interfaz Character, pero retornando
+  // la descripción y estadísticas del personaje decorado
   getDescription(): string {
     return this.character.getDescription();
   }
 
+  // TODO: Implementar los métodos de la interfaz Character
   getStats(): { attack: number; defense: number } {
     return this.character.getStats();
   }
@@ -92,7 +96,7 @@ class SwordDecorator extends CharacterDecorator {
 // class RingDecorator ...
 class RingDecorator extends CharacterDecorator {
   override getDescription(): string {
-    return this.character.getDescription() + '\n * con Anillo';
+    return this.character.getDescription() + '\n * con Anillo de poder magico';
   }
 
   override getStats(): { attack: number; defense: number } {
@@ -100,7 +104,6 @@ class RingDecorator extends CharacterDecorator {
     return { attack: stats.attack + 3, defense: stats.defense };
   }
 }
-
 // 7. Código Cliente para Probar el Decorador
 
 function main() {

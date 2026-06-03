@@ -35,19 +35,23 @@ interface Report {
 // Implementar SalesReport e InventoryReport
 
 class SalesReport implements Report {
+  // TODO: implementar el método e imprimir en consola:
+  // 'Generando reporte de ventas...'
   generate(): void {
-    console.log('%cGenerando reporte de ventas...', COLORS.green);
+    console.log('Generando reporte de ventas...', COLORS.green);
   }
 }
 
 class InventoryReport implements Report {
-  generate(): void {
-    console.log('%cGenerando reporte de inventario...', COLORS.orange);
+  // TODO: implementar el método e imprimir en consola:
+  // 'Generando reporte de inventario...'
+    generate(): void {
+    console.log('Generando reporte de inventario...', COLORS.blue);
   }
 }
 
 // 3. Clase Base ReportFactory con el Método Factory
-
+// protected: accesible desde esta clase y sus subclases (las que heredan de ReportFactory)
 abstract class ReportFactory {
   protected abstract createReport(): Report;
 
@@ -60,13 +64,13 @@ abstract class ReportFactory {
 // 4. Clases Concretas de Fábricas de Reportes
 
 class SalesReportFactory extends ReportFactory {
-  createReport(): Report {
+  override createReport(): Report {
     return new SalesReport();
   }
 }
 
 class InventoryReportFactory extends ReportFactory {
-  createReport(): Report {
+  override createReport(): Report {
     return new InventoryReport();
   }
 }
@@ -76,7 +80,10 @@ class InventoryReportFactory extends ReportFactory {
 function main() {
   let reportFactory: ReportFactory;
 
-  const reportType = prompt('¿Qué tipo de reporte deseas? (sales/inventory)');
+  const reportType = prompt(
+    '¿Qué tipo de reporte deseas? %c(sales/inventory)',
+    COLORS.red
+  );
 
   if (reportType === 'sales') {
     reportFactory = new SalesReportFactory();

@@ -12,120 +12,121 @@
  * https://refactoring.guru/es/design-patterns/facade
  */
 
-import { COLORS } from '../helpers/colors.ts';
+import { COLORS } from "../helpers/colors.ts";
 
 class Projector {
   turnOn() {
-    console.log('Proyector encendido');
+    console.log("encendido");
   }
 
   turnOff() {
-    console.log('Proyecto apagado');
+    console.log("proyector apagado");
   }
 }
 
 class SoundSystem {
   on() {
-    console.log('Sistema de sonido encendido');
+    console.log("sistema encendido");
   }
 
   off() {
-    console.log('Sistema de sonido apagado');
+    console.log("sistema apagado");
   }
 }
 
 class VideoPlayer {
   on() {
-    console.log('Video player encendido');
+    console.log("video player encendido");
   }
 
   play(movie: string) {
-    console.log(`Reproduciendo %c${movie}`, COLORS.blue);
+    console.log(`Reproduciendo ${movie}`);
   }
 
   stop() {
-    console.log('Película detenida');
+    console.log("Pelicula detenida");
   }
 
   off() {
-    console.log('Video player apagado');
+    console.log("video player apagado");
   }
 }
 
-class PopcornMaker {
-  poppingPopcorn() {
-    console.log('Haciendo palomitas');
+class PopCornMaker {
+  popingPopcorn() {
+    console.log("Haciendo palomitas!!!");
   }
 
-  turnOffPoppingPopcorn() {
-    console.log('Deteniendo las palomitas');
+  stipPopingPopcorn() {
+    console.log("Palomitas apagadas");
   }
 }
+
+//Tenemos que crear un tipo de clase para encender todas nuestras clases
 
 interface HomeTheaterFacadeOptions {
   projector: Projector;
   soundSystem: SoundSystem;
   videoPlayer: VideoPlayer;
-  popcornMaker: PopcornMaker;
+  popCornMaker: PopCornMaker;
 }
 
 class HomeTheaterFacade {
   private projector: Projector;
   private soundSystem: SoundSystem;
   private videoPlayer: VideoPlayer;
-  private popcornMaker: PopcornMaker;
+  private popCornMaker: PopCornMaker;
 
   constructor({
-    popcornMaker,
     projector,
     soundSystem,
     videoPlayer,
+    popCornMaker,
   }: HomeTheaterFacadeOptions) {
-    this.projector = projector;
-    this.popcornMaker = popcornMaker;
-    this.videoPlayer = videoPlayer;
-    this.soundSystem = soundSystem;
+    this.projector= projector
+    this.soundSystem= soundSystem
+    this.videoPlayer= videoPlayer
+    this.popCornMaker= popCornMaker
   }
 
-  watchMovie(movie: string): void {
-    console.log('%cPreparando para ver la película', COLORS.blue);
-    this.projector.turnOn();
-    this.soundSystem.on();
-    this.popcornMaker.poppingPopcorn();
-    this.videoPlayer.on();
-    this.videoPlayer.play(movie);
+  watchMovie(movie: string){
+    console.log('%c Preparando para ver la pelicula', COLORS.blue);
+    
+    this.projector.turnOn()
+    this.soundSystem.on()
+    this.popCornMaker.popingPopcorn()
+    this.videoPlayer.on()
+    this.videoPlayer.play(movie)
 
-    console.log('%cDisfrute la película', COLORS.blue);
+    console.log('Disfruta la pelicula')
+  }  
+
+  endWatchingMovie():void {
+    console.log('%c Preparando para detener la pelicula', COLORS.blue);
+    
+    this.projector.turnOff()
+    this.soundSystem.off()
+    this.popCornMaker.stipPopingPopcorn()
+    this.videoPlayer.off()
+    this.videoPlayer.stop()
+
+    console.log('se apago el sistema')
   }
 
-  endWatchingMovie(): void {
-    console.log('%c\n\nPreparando para detener la película', COLORS.blue);
-    this.projector.turnOff();
-    this.soundSystem.off();
-    this.popcornMaker.turnOffPoppingPopcorn();
-    this.videoPlayer.stop();
-    this.videoPlayer.off();
-
-    console.log('%cSistema apagado\n', COLORS.blue);
-  }
+  
 }
 
-function main() {
-  const projector = new Projector();
-  const soundSystem = new SoundSystem();
-  const videoPlayer = new VideoPlayer();
-  const popcornMaker = new PopcornMaker();
+function main(){
+const projector = new Projector();
+const soundSystem = new SoundSystem();
+const popCornMaker = new PopCornMaker();
+const videoPlayer = new VideoPlayer();
 
-  const homeTheater = new HomeTheaterFacade({
-    projector,
-    soundSystem,
-    videoPlayer,
-    popcornMaker,
-  });
 
-  homeTheater.watchMovie('Los Avengers');
-
-  homeTheater.endWatchingMovie();
+  const peliEnCasa = new HomeTheaterFacade({projector,soundSystem,popCornMaker,videoPlayer});
+  
+  peliEnCasa.watchMovie("los avengel");
+  peliEnCasa.endWatchingMovie();
 }
 
 main();

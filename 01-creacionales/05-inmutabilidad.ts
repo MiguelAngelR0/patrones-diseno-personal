@@ -6,109 +6,97 @@
  *  * Es útil para mantener un historial de estados en aplicaciones interactivas.
  *
  */
-
-import { COLORS } from '../helpers/colors.ts';
-
+//Permite mantener estados del mismo
 class CodeEditorState {
-  readonly content: string;
-  readonly cursorPosition: number;
-  readonly unsavedChanges: boolean;
+    readonly content: string;
+    readonly cursorPosition: number;
+    readonly unSaveChanges: boolean;
 
-  constructor(
-    content: string,
-    cursorPosition: number,
-    unsavedChanges: boolean
-  ) {
-    this.content = content;
-    this.cursorPosition = cursorPosition;
-    this.unsavedChanges = unsavedChanges;
-  }
-
-  copyWith({
-    content,
-    cursorPosition,
-    unsavedChanges,
-  }: Partial<CodeEditorState>): CodeEditorState {
-    return new CodeEditorState(
-      content ?? this.content,
-      cursorPosition ?? this.cursorPosition,
-      unsavedChanges ?? this.unsavedChanges
-    );
-  }
-
-  displayState() {
-    console.log('\n%cEstado del editor:', COLORS.green);
-    console.log(`
-        Contenido: ${this.content}
-        Cursor Pos: ${this.cursorPosition}
-        Unsaved changes: ${this.unsavedChanges}
-    `);
-  }
-}
-
-class CodeEditorHistory {
-  private history: CodeEditorState[] = [];
-  private currentIndex: number = -1; // 0,1,2,3,4,5,6
-
-  save(state: CodeEditorState): void {
-    if (this.currentIndex < this.history.length - 1) {
-      this.history = this.history.splice(0, this.currentIndex + 1);
+    constructor(content: string, cursorPosition: number, unSaveChanges: boolean) {
+        this.content = content;
+        this.cursorPosition = cursorPosition;
+        this.unSaveChanges = unSaveChanges;
     }
 
-    this.history.push(state);
-    this.currentIndex++;
-  }
-
-  undo(): CodeEditorState | null {
-    if (this.currentIndex > 0) {
-      this.currentIndex--;
-      return this.history[this.currentIndex];
+    displayState() {
+        console.log(`Estado del editor:`);
+        console.log(`Contenido: ${this.content}`); 
+        console.log(`Posición del cursor: ${this.cursorPosition}`);
+        console.log(`Cambios no guardados: ${this.unSaveChanges}`);
     }
-
-    return null;
-  }
-
-  redo(): CodeEditorState | null {
-    if (this.currentIndex < this.history.length - 1) {
-      this.currentIndex++;
-      return this.history[this.currentIndex];
+    //Partial hace las propiedades sean opcionales
+    copyWith({content, cursorPosition, unSaveChanges}: Partial<CodeEditorState>): CodeEditorState {
+        return new CodeEditorState(
+            content ?? this.content,
+            cursorPosition ?? this.cursorPosition,
+            unSaveChanges ?? this.unSaveChanges
+        );
     }
-
-    return null; // 0,1,2,3,4,5
-  }
 }
 
-function main() {
-  const history = new CodeEditorHistory();
-  let editorState = new CodeEditorState("console.log('Hola Mundo');", 2, false);
+class CodeEditorHistory{
 
-  history.save(editorState);
+    private history: CodeEditorState[] = [];
+    private currentIndex: number = -1;
 
-  console.log('%cEstado inicial', COLORS.blue);
-  editorState.displayState();
+    save(state: CodeEditorState) {
+        // Si el usuario guarda un nuevo estado después de haber navegado hacia atrás, se descarta el historial futuro
+        if (this.currentIndex < this.history.length - 1) {
+            this.history = this.history.slice(0, this.currentIndex + 1);
+        }
 
-  editorState = editorState.copyWith({
-    content: "console.log('Hola Mundo'); \nconsole.log('Nueva línea');",
-    cursorPosition: 3,
-    unsavedChanges: true,
-  });
-  history.save(editorState);
+        this.history.push(state);
+        this.currentIndex++;
+    }
 
-  console.log('\n%cDespués del primer cambio', COLORS.blue);
-  editorState.displayState();
+    undo(): CodeEditorState | null {
+        //Si es mayor a cero significa que hay una posiciona a la cual moverse
+        if (this.currentIndex > 0) {
+            this.currentIndex--;
+            return this.history[this.currentIndex];
+        }
 
-  console.log('\n%cDespués de mover el cursor', COLORS.blue);
-  editorState = editorState.copyWith({ cursorPosition: 5 });
-  history.save(editorState);
-  editorState.displayState();
+        return null;
+    }
 
-  console.log('\n%cDespués del Undo', COLORS.blue);
-  editorState = history.undo()!;
-  editorState.displayState();
+    redo(): CodeEditorState | null {
+        if (this.currentIndex < this.history.length - 1) {
+            this.currentIndex++;
+            return this.history[this.currentIndex];
+        }
 
-  console.log('\n%cDespués del Redo', COLORS.blue);
-  editorState = history.redo()!;
-  editorState.displayState();
+        return null; // No hay mas estados para rehacer
+    }
 }
 
-main();
+function main(){
+    const history = new CodeEditorHistory();
+    let editorState = new CodeEditorState("console.log('Hello, World!');", 2, false);
+
+    history.save(editorState);
+
+    console.log("Estado inicial:");
+    editorState.displayState();
+
+    editorState = editorState.copyWith({content: "console.log('Hello, TypeScript!'); \nNuevo Cambio", cursorPosition: 3, unSaveChanges: true});
+    history.save(editorState);
+
+    console.log("\nEstado Modificado:");
+    editorState.displayState();
+
+    console.log("\n Despues de mover le cursor:");
+    editorState = editorState.copyWith({cursorPosition: 5});
+    history.save(editorState);
+    editorState.displayState();
+
+    console.log("\n Despues de Undo");
+    editorState = history.undo()!;
+    editorState.displayState();
+
+    console.log("\n Despues de Undo");
+    editorState = history.redo()!;
+    editorState.displayState();
+}
+
+
+main()

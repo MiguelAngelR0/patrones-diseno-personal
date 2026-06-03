@@ -14,7 +14,7 @@
  *
  */
 
-import { COLORS } from '../helpers/colors.ts';
+import { COLORS } from "../helpers/colors.ts";
 
 // 1. Interfaz MenuComponent
 // Define el método `showDetails`, que implementarán los ítems y categorías de menú.
@@ -33,10 +33,10 @@ class MenuItem implements MenuComponent {
     this.price = price;
   }
 
-  showDetails(indent: string = ''): void {
+  showDetails(indent: string = ""): void {
     console.log(
       `${indent}- ${this.name}: %c$${this.price.toFixed(2)}`,
-      COLORS.green
+      COLORS.green,
     );
   }
 }
@@ -44,6 +44,9 @@ class MenuItem implements MenuComponent {
 // 3. Clase MenuCategory
 // Representa una categoría de menú que puede contener otros ítems o subcategorías.
 class MenuCategory implements MenuComponent {
+  // TODO: Crear dos propiedades privadas: name y items
+  // Name sting y items arreglo de MenuComponent
+  // Name es recibida en el constructor, items se inicializa como un arreglo vacío
   private name: string;
   private items: MenuComponent[] = [];
 
@@ -51,7 +54,10 @@ class MenuCategory implements MenuComponent {
     this.name = name;
   }
 
+  //TODO: Sobrecarga de operadores - Item puede ser MenuComponent o un arreglo de MenuComponent
   add(item: MenuComponent | MenuComponent[]): void {
+    // TODO: Implementar la sobrecarga de operadores
+    //se podria hacer un for each y hacer push de cada uno pero como es array, puedes usar el operador spread y mandar todos
     if (Array.isArray(item)) {
       this.items.push(...item);
       return;
@@ -60,55 +66,49 @@ class MenuCategory implements MenuComponent {
     this.items.push(item);
   }
 
-  showDetails(indent: string = ''): void {
+  showDetails(indent: string = ""): void {
     console.log(`%c${indent}+ ${this.name}`, COLORS.blue);
-    this.items.forEach((item) => item.showDetails(indent + ' '));
+    // TODO: Implementar foreach
+    this.items.forEach((item) => item.showDetails(indent + " "));
   }
 }
 
 // 4. Código Cliente para Probar el Composite
+// TODO: en esta función main, no deben de hacer nada, al ejecutarla,
+// Deben de ver la gráfica correcta del menú
 function main() {
   // Crear ítems individuales
-  const salad = new MenuItem('Ensalada', 5.99);
-  const soup = new MenuItem('Sopa de tomate', 4.99);
-  const steak = new MenuItem('Bistec', 15.99);
-  const soda = new MenuItem('Refresco', 2.5);
-  const dessert = new MenuItem('Pastel de chocolate', 6.5);
-  const coffee = new MenuItem('Café', 1.99);
-  const te = new MenuItem('Te', 0.99);
+  const salad = new MenuItem("Ensalada", 5.99);
+  const soup = new MenuItem("Sopa de tomate", 4.99);
+  const steak = new MenuItem("Bistec", 15.99);
+  const soda = new MenuItem("Refresco", 2.5);
+  const dessert = new MenuItem("Pastel de chocolate", 6.5);
+  const coffee = new MenuItem("Café", 1.99);
 
   // Crear categorías de menú y añadir ítems
-  const appetizers = new MenuCategory('Entradas');
+  const appetizers = new MenuCategory("Entradas");
   appetizers.add(salad);
   appetizers.add(soup);
 
-  const mainCourse = new MenuCategory('Plato Principal');
+  const mainCourse = new MenuCategory("Plato Principal");
   mainCourse.add(steak);
 
-  const beverages = new MenuCategory('Bebidas');
+  const beverages = new MenuCategory("Bebidas");
+  beverages.add(soda);
+  beverages.add(coffee);
 
-  const hotBeverages = new MenuCategory('Calientes');
-  const coldBeverages = new MenuCategory('Frías');
-
-  coldBeverages.add(soda);
-
-  hotBeverages.add(coffee);
-  hotBeverages.add(te);
-
-  beverages.add([coldBeverages, hotBeverages]);
-
-  const desserts = new MenuCategory('Postres');
+  const desserts = new MenuCategory("Postres");
   desserts.add(dessert);
 
   // Crear un menú principal que contiene todas las categorías
-  const mainMenu = new MenuCategory('Menú Principal');
+  const mainMenu = new MenuCategory("Menú Principal");
   mainMenu.add([appetizers, beverages, desserts, mainCourse]);
   // mainMenu.add(mainCourse);
   // mainMenu.add(beverages);
   // mainMenu.add(desserts);
 
   // Mostrar la estructura completa del menú
-  console.log('Menú del Restaurante:');
+  console.log("Menú del Restaurante:");
   mainMenu.showDetails();
 }
 

@@ -11,7 +11,7 @@
  *
  */
 
-import { COLORS } from '../helpers/colors.ts';
+import { COLORS } from "../helpers/colors.ts";
 
 // 1. Interfaz Document
 interface Document {
@@ -34,17 +34,15 @@ class ConfidentialDocument implements Document {
 // 3. Clase Proxy - DocumentProxy
 class DocumentProxy implements Document {
   private document: Document;
-  private mustHaveRoles: string[];
+  private mustHaveRole: string[] = ["admin"];
 
-  // TODO: private mustHaveRoles: string[]; //
-
-  constructor(document: Document, mustHaveRoles: string[] = []) {
+  constructor(document: Document, mustHaveRole: string[] = []) {
     this.document = document;
-    this.mustHaveRoles = mustHaveRoles;
+    this.mustHaveRole = mustHaveRole;
   }
 
   displayContent(user: User): void {
-    if (this.mustHaveRoles.includes(user.getRole())) {
+    if (this.mustHaveRole.includes(user.getRole())) {
       this.document.displayContent(user);
       return;
     }
@@ -56,7 +54,7 @@ class DocumentProxy implements Document {
 
     console.log(
       `%cAcceso denegado. ${user.getName()}, no tienes permisos suficientes para ver este documento.`,
-      COLORS.red
+      COLORS.red,
     );
   }
 }
@@ -64,9 +62,9 @@ class DocumentProxy implements Document {
 // 4. Clase que representa al Usuario - User
 class User {
   private name: string;
-  private role: 'admin' | 'user';
+  private role: "admin" | "user";
 
-  constructor(name: string, role: 'admin' | 'user') {
+  constructor(name: string, role: "admin" | "user") {
     this.name = name;
     this.role = role;
   }
@@ -84,17 +82,17 @@ class User {
 
 function main() {
   const confidentialDoc = new ConfidentialDocument(
-    'Este es el contenido confidencial del documento.'
+    "Este es el contenido confidencial del documento.",
   );
-  const proxy = new DocumentProxy(confidentialDoc, ['admin']);
+  const proxy = new DocumentProxy(confidentialDoc);
 
-  const user1 = new User('Juan', 'user');
-  const user2 = new User('Ana', 'admin');
+  const user1 = new User("Juan", "user");
+  const user2 = new User("Ana", "admin");
 
-  console.log('Intento de acceso del usuario 1:');
+  console.log("Intento de acceso del usuario 1:");
   proxy.displayContent(user1); // Debería denegar el acceso
 
-  console.log('\nIntento de acceso del usuario 2:');
+  console.log("\nIntento de acceso del usuario 2:");
   proxy.displayContent(user2); // Debería permitir el acceso
 }
 

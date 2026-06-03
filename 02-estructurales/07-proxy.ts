@@ -11,7 +11,7 @@
  *
  */
 
-import { COLORS } from '../helpers/colors.ts';
+import { COLORS } from "../helpers/colors.ts";
 
 class Player {
   name: string;
@@ -27,45 +27,43 @@ interface Room {
   enter(player: Player): void;
 }
 
+//Necesitamos controlar quien entra a la secret room, la misma clase secretRoom no lo va hacer, lo hara el proxy
 class SecretRoom implements Room {
   enter(player: Player): void {
-    console.log(`%cBienvenido a la sala secreta, ${player.name}`, COLORS.blue);
-    console.log(`Una gran enemigo te espera`);
+    console.log(`%cBienvenido a la sala secreta ${player.name}`, COLORS.blue);
+    console.log(`%cUn gran enemigo se prepara ${player.name}`, COLORS.blue);
   }
 }
 
-// 3. Clase Proxy - Magic Portal
+//clase Proxy - Magic Portal
 class MagicPortal implements Room {
-  private secretRom: Room;
+  private secretRoom: Room;
 
   constructor(room: Room) {
-    this.secretRom = room;
+    this.secretRoom = room;
   }
 
   enter(player: Player): void {
-    if (player.level >= 10) {
-      this.secretRom.enter(player);
-      return;
+    if(player.level >= 10){
+        this.secretRoom.enter(player);
+        return
     }
 
-    console.log(
-      `%cLo siento mucho ${player.name}, Tu nivel ${player.level}, es muy bajo, necesitas nivel 10`,
-      COLORS.red
-    );
+    console.log(`Lo siento ${player.name}, no pasas por tu lvl ${player.level}`);
   }
 }
 
-function main() {
-  const portal = new MagicPortal(new SecretRoom()); // Proxy
+function main(){
+    const player1 = new Player('jaime',3);
 
-  const player1 = new Player('Aventurero A', 5);
-  const player2 = new Player('Aventurero B', 15);
+    const player2 = new Player('pepe',20);
 
-  console.log('%cAventurero A intenta entrar al portal', COLORS.blue);
-  portal.enter(player1);
+    
+    const magicPortal = new MagicPortal(new SecretRoom());
 
-  console.log('%c\nAventurero B intenta entrar al portal', COLORS.blue);
-  portal.enter(player2);
+    magicPortal.enter(player1);
+    magicPortal.enter(player2);
 }
+
 
 main();

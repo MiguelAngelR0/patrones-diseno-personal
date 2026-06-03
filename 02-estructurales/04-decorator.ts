@@ -11,74 +11,65 @@
  *
  * https://refactoring.guru/es/design-patterns/decorator
  */
-
-import { COLORS } from '../helpers/colors.ts';
-
 interface Notification {
-  send(message: string): void;
+    
+    send(message:string):void;
+     
 }
 
-class BasicNotification implements Notification {
-  send(message: string): void {
-    console.log(
-      `%cEnviando notificación básica: %c${message}`,
-      COLORS.blue,
-      COLORS.white
-    );
-  }
+class BasicNotification implements Notification{
+    send(message: string): void {
+      console.log(`Enviando notificacion normal: ${message}`);
+    }
 }
-
-// Clase decoradora
+//Clase decoradora
+//Se hace abstract porque queremos que no se creen instancias de esta clase, solo que se use para extenderla
 abstract class NotificationDecorator implements Notification {
-  protected notification: Notification;
 
-  constructor(notification: Notification) {
-    this.notification = notification;
-  }
+    protected notification: Notification;
+
+    constructor(notification: Notification){
+        this.notification = notification;
+    }
 
   send(message: string): void {
     this.notification.send(message);
   }
-}
 
-// Crear diferentes decoradores
-class EmailDecorator extends NotificationDecorator {
+}
+// Creamos distintos decoradores para extender la funcionalidad
+class EmailDecorator extends NotificationDecorator{
+
   private sendEmail(message: string) {
-    console.log(
-      `%cEnviando notificación por correo electrónico:%c${message}`,
-      COLORS.green,
-      COLORS.white
-    );
+    console.log(`Enviando Notificacion por correo ${message}`);
   }
 
   override send(message: string): void {
-    super.send(message);
+    super.send(message); 
     this.sendEmail(message);
   }
 }
 
-class SMSDecorator extends NotificationDecorator {
+class SMSDecorator extends NotificationDecorator{
+
   private sendSMS(message: string) {
-    console.log(
-      `%cEnviando notificación por SMS: %c${message}`,
-      COLORS.red,
-      COLORS.white
-    );
+    console.log(`Enviando Notificacion por SMS ${message}`);
   }
 
   override send(message: string): void {
-    super.send(message);
+    super.send(message); 
     this.sendSMS(message);
   }
 }
 
-function main() {
-  let notification: Notification = new BasicNotification();
+function main(){
+  // ponemos qeu sea de tipo :Notification ya que la idea es expandir la notificacion y que no infiera el tipo basicNotification
+  let notificacion: Notification = new BasicNotification();
 
-  notification = new EmailDecorator(notification);
-  notification = new SMSDecorator(notification);
-
-  notification.send('Alerta de sistema!');
+  notificacion = new EmailDecorator(notificacion);
+  notificacion = new SMSDecorator(notificacion);
+  
+  notificacion.send('Alerta de sistema');
 }
 
 main();

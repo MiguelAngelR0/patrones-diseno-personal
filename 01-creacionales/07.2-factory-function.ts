@@ -30,27 +30,41 @@ function formatDate(date: Date): string {
 // Función fábrica que crea un manejador de logs
 type LogLevel = 'info' | 'warn' | 'error';
 
+
 function createLogger(level: LogLevel) {
   // Retorna una función que recibe el "message" como argumento
   // Completar: implementar el logger con formato y color para cada nivel
-  return (message: string) => {
+  return function (message: string) {
     const timestamp = formatDate(new Date());
-    const logColor = {
+    const color = {
       info: COLORS.white,
       warn: COLORS.yellow,
-      error: COLORS.red,
-    };
-
-    const prefix = {
+      error: COLORS.red
+    }
+    const text = {
       info: 'INFO',
       warn: 'WARNING',
-      error: 'ERROR',
+      error: 'ERROR'
+    }
+    const messages = {
+      info: `INFO %c${name}`,
+      warn: `WARN %c${name}`,
+      error: `ERROR %c${name}`,
     };
+    // let color: string;
+    // switch (level) {
+    //   case "info":
+    //     color = COLORS.blue;
+    //     break;
+    //   case "warn":
+    //     color = COLORS.yellow;
+    //     break;
+    //   case "error":
+    //     color = COLORS.red;
+    //     break;
+    // }
 
-    console.log(
-      `%c[${prefix[level]}: ${timestamp}] ${message}`,
-      logColor[level]
-    );
+    return console.log(`%c [${text[level]}:${timestamp}] ${message}`, color[level]);
   };
 }
 

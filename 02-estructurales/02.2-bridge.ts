@@ -41,14 +41,19 @@ class PushNotificationChannel implements NotificationChannel {
 // Define la propiedad `channel` y el método `notify`
 
 abstract class Notification {
+  // TODO: Definir la propiedad `channel` de tipo NotificationChannel
+  // TODO: Definir el constructor de la clase
+  // TODO: Definir el método `notify` y `setChannel` (abstractos)
+
   protected channel: NotificationChannel;
 
-  constructor(channel: NotificationChannel) {
+  constructor(channel: NotificationChannel){
     this.channel = channel;
   }
 
-  abstract notify(message: string): void;
-  abstract setChannel(channel: NotificationChannel): void;
+  abstract notify(message: string):void;
+  abstract setChannel(channel:NotificationChannel):void;
+   
 }
 
 // 4. Clases Concretas de Notificaciones
@@ -56,37 +61,49 @@ abstract class Notification {
 class AlertNotification extends Notification {
   override notify(message: string): void {
     console.log('\n%cNotificación de Alerta:', COLORS.red);
-    this.channel.send(message);
+    // TODO: Enviar el mensaje a través del canal
+    console.log(`${message} enviado por Alert`)
   }
 
   override setChannel(channel: NotificationChannel): void {
+    // TODO: Asignar el canal a la propiedad `channel`
     this.channel = channel;
+
   }
 }
 
 class ReminderNotification extends Notification {
-  notify(message: string): void {
+  override notify(message: string): void {
     console.log('\n%cNotificación de Recordatorio:', COLORS.blue);
-    this.channel.send(message);
+    // TODO: Enviar el mensaje a través del canal
+    console.log(`${message} enviado por Reminder`)
   }
 
-  setChannel(channel: NotificationChannel): void {
+  override setChannel(channel: NotificationChannel): void {
+    // TODO: Asignar el canal a la propiedad `channel`
+    console.log(`Canal asignado a ${channel}`);
     this.channel = channel;
+    
   }
 }
 
 class PushNotification extends Notification {
   override notify(message: string): void {
     console.log('\n%cNotificación de Push:', COLORS.green);
-    this.channel.send(message);
+    // TODO: Enviar el mensaje a través del canal
+    console.log(`${message} enviado por Push`)
   }
 
   override setChannel(channel: NotificationChannel): void {
+    // TODO: Asignar el canal a la propiedad `channel`
     this.channel = channel;
+    console.log(`Canal asignado a ${channel}`);
   }
 }
 
 // 5. Código Cliente para Probar el Bridge
+
+// TODO: Toda la función main debe de ejecutarse sin errores, sin modificaciones
 // Deben de implementar todo lo que haga falta en las clases anteriores
 function main() {
   // Crear una notificación de alerta usando el canal de correo electrónico

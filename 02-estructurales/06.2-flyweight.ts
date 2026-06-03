@@ -7,7 +7,7 @@
  * * la cantidad de memoria que utilizan.
  */
 
-import { COLORS } from '../helpers/colors.ts';
+import { COLORS } from "../helpers/colors.ts";
 
 // 1. Clase que representa el tipo de bala - BulletType (Flyweight)
 class BulletType {
@@ -42,7 +42,8 @@ class BulletTypeFactory {
     const key = `${name}-${damage}-${color}`;
 
     if (!this.bulletTypes[key]) {
-      console.log(`%cCreando una instancia ${key}`, COLORS.red);
+      console.log(`%cNueva instancia de una bala ${key}`, COLORS.red);
+
       this.bulletTypes[key] = new BulletType(name, damage, color);
     }
 
@@ -93,7 +94,7 @@ class ShootingSystem {
     direction: number,
     type: string,
     damage: number,
-    color: string
+    color: string,
   ): void {
     const bulletType = this.factory.getBulletType(type, damage, color);
     const bullet = new Bullet(x, y, direction, bulletType);
@@ -113,15 +114,15 @@ function main() {
   const shootingSystem = new ShootingSystem(factory);
 
   // Disparar varias balas de diferentes tipos
-  shootingSystem.shoot(10, 20, 0, 'Pistola', 10, 'Gris');
-  shootingSystem.shoot(15, 25, 90, 'Escopeta', 20, 'Rojo');
-  shootingSystem.shoot(20, 30, 180, 'Rifle', 15, 'Verde');
-  shootingSystem.shoot(10, 20, 45, 'Pistola', 10, 'Gris');
-  shootingSystem.shoot(25, 35, 270, 'Escopeta', 20, 'Rojo');
+  shootingSystem.shoot(10, 20, 0, "Pistola", 10, "Gris");
+  shootingSystem.shoot(15, 25, 90, "Escopeta", 20, "Rojo");
+  shootingSystem.shoot(20, 30, 180, "Rifle", 15, "Verde");
+  shootingSystem.shoot(10, 20, 45, "Pistola", 10, "Gris");
+  shootingSystem.shoot(25, 35, 270, "Escopeta", 20, "Rojo");
 
   console.log(
     `Total de balas disparadas: %c${shootingSystem.getBulletCount()}\n`,
-    COLORS.yellow
+    COLORS.yellow,
   );
 }
 

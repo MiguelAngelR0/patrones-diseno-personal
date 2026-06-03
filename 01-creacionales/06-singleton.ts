@@ -10,70 +10,71 @@
  * https://refactoring.guru/es/design-patterns/singleton
  */
 
-import { COLORS } from '../helpers/colors.ts';
-
 class DragonBalls {
-  private static instance: DragonBalls;
-  private ballsCollected: number;
-
-  private constructor() {
-    this.ballsCollected = 0;
-  }
-
-  public static getInstance(): DragonBalls {
-    if (!DragonBalls.instance) {
-      DragonBalls.instance = new DragonBalls();
-      console.log('%cLas pelotas del Dragón han sido creadas!', COLORS.green);
+    // Va a ser el unico lugar donde realmente va aestar creado la inicializacion de esta clase
+    //normalmente usamos el static ya que podemos tener acceso a el sin inicializar la clase
+    private static instance: DragonBalls;
+    private ballsCollected: number;
+    // Ya que no queremos que se inicialice en otra parte fuera de esta clase haciendo un dragonball = new DragonBalls()
+    private constructor(){
+        this.ballsCollected = 0;
     }
 
-    return DragonBalls.instance;
-  }
+    public static getInstance(): DragonBalls {
+        //Preguntamos si esta inicializado, si no lo instanciamos
+        if(!DragonBalls.instance){
+            DragonBalls.instance = new DragonBalls();
+            console.log("%c¡Se ha creado la instancia de DragonBalls!", "color: green");
+        }
 
-  collectBall(): void {
-    if (this.ballsCollected < 7) {
-      this.ballsCollected++;
-      console.log(
-        `Pelota recolectada. Total de esferas: ${this.ballsCollected}`
-      );
-      return;
+        return DragonBalls.instance;
     }
 
-    console.log(
-      'Ya se han recolectado las 7 esferas del Dragón! Invoca a Shenlong'
-    );
-  }
-
-  summonShenlong() {
-    if (this.ballsCollected === 7) {
-      console.log('Shenlong ha sido invocado, Pide tu deseo!');
-      this.ballsCollected = 0;
-      return;
+    collectBall(): void {
+        if(this.ballsCollected < 7){
+            this.ballsCollected++;
+            console.log(`Has recolectado una bola del dragón. Total: ${this.ballsCollected}`);
+            return;
+        } else {
+            console.log("¡Ya tienes las 7 bolas del dragón!");
+        }
     }
 
-    console.log(
-      `\nAún faltan ${7 - this.ballsCollected} pelotas para invocar a Shenlong`
-    );
-  }
+    summonShenlong(){
+        if( this.ballsCollected === 7){
+            console.log("%c¡Shenlong ha sido invocado! Pide tu deseo.", "color: purple");
+            this.ballsCollected = 0;
+            return
+        }
+
+        console.log(`\nAún te faltan ${7 - this.ballsCollected} bolas del dragón para invocar a Shenlong.`);
+
+    }
 }
 
 function main() {
-  const gokuDragonBalls = DragonBalls.getInstance();
+    //como getInstance es estatico, puedo usarlo sin necesidad de inicializar la clase
+    const gokuDragonBalls = DragonBalls.getInstance();
 
-  gokuDragonBalls.collectBall();
-  gokuDragonBalls.collectBall();
-  gokuDragonBalls.collectBall();
+    gokuDragonBalls.collectBall();
+    gokuDragonBalls.collectBall();
+    gokuDragonBalls.collectBall();
 
-  gokuDragonBalls.summonShenlong();
+    gokuDragonBalls.summonShenlong();
 
-  const vegetaDragonBalls = DragonBalls.getInstance();
-  vegetaDragonBalls.collectBall();
-  vegetaDragonBalls.collectBall();
-  vegetaDragonBalls.collectBall();
-  vegetaDragonBalls.collectBall();
+    const vegetaDragonBalls = DragonBalls.getInstance();
 
-  gokuDragonBalls.summonShenlong();
+    vegetaDragonBalls.collectBall();
+    vegetaDragonBalls.collectBall();
+    vegetaDragonBalls.collectBall();
+    vegetaDragonBalls.collectBall();
+    
+    gokuDragonBalls.summonShenlong();
 
-  vegetaDragonBalls.summonShenlong();
+    vegetaDragonBalls.collectBall();
+
+    vegetaDragonBalls.summonShenlong();
+    
 }
 
-main();
+main()
