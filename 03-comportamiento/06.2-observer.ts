@@ -24,13 +24,12 @@ interface Observer {
 // Clase Subject - WeatherStation
 // TODO: Terminal la implementación
 class WeatherStation {
-  private observers: Observer[] = [];
-  private weatherData: string = 'Soleado';
+  // observers = [];
+  // weatherData = 'Soleado';
 
   // Agregar un Observer
   subscribe(observer: Observer): void {
-    this.observers.push(observer);
-    observer.update(this.weatherData);
+    // TODO: añadir observer
 
     console.log(
       '%cNueva aplicación suscrita al sistema meteorológico.',
@@ -40,7 +39,8 @@ class WeatherStation {
 
   // Eliminar un Observer
   unsubscribe(observer: Observer): void {
-    this.observers = this.observers.filter((sub) => sub !== observer);
+    // TODO: eliminar observer
+
     console.log(`%cUna aplicación se ha dado de baja`, COLORS.red);
   }
 
@@ -48,15 +48,13 @@ class WeatherStation {
   setWeather(weatherData: string): void {
     console.log(`\nClima actualizado: %c${weatherData}`, COLORS.blue);
 
-    this.weatherData = weatherData;
-    this.notifyObservers();
+    // TODO: actualizar clima y notificar a todos los Observers con el método notifyObservers
   }
 
   // Notificar a todos los Observers
   private notifyObservers(): void {
-    for (const observer of this.observers) {
-      observer.update(this.weatherData);
-    }
+    // TODO: implementar método
+    throw new Error('Method not implemented.');
   }
 }
 

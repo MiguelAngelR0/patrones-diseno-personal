@@ -69,37 +69,19 @@ class TextEditor {
 class CopyCommand implements Command {
   private editor: TextEditor;
 
-  constructor(textEditor: TextEditor) {
-    this.editor = textEditor;
-  }
-
-  execute(): void {
-    this.editor.copy();
-  }
+  // TODO: Inyectar el editor en el constructor y el método execute con la acción respectiva
 }
 
 class PasteCommand implements Command {
   private editor: TextEditor;
 
-  constructor(textEditor: TextEditor) {
-    this.editor = textEditor;
-  }
-
-  execute(): void {
-    this.editor.paste();
-  }
+  // TODO: Inyectar el editor en el constructor y el método execute con la acción respectiva
 }
 
 class UndoCommand implements Command {
   private editor: TextEditor;
 
-  constructor(textEditor: TextEditor) {
-    this.editor = textEditor;
-  }
-
-  execute(): void {
-    this.editor.undo();
-  }
+  // TODO: Inyectar el editor en el constructor y el método execute con la acción respectiva
 }
 
 // 4. Clase Cliente - Toolbar
@@ -108,15 +90,13 @@ class Toolbar {
   private commands: Record<string, Command> = {};
 
   setCommand(button: string, command: Command): void {
-    this.commands[button] = command;
+    // TODO: Asignar el comando al botón correspondiente
   }
 
   clickButton(button: string): void {
-    if (this.commands[button]) {
-      this.commands[button].execute();
-      return;
-    }
+    //TODO: Ejecutar el comando correspondiente al botón
 
+    // TODO: Manejar el caso en que no haya un comando asignado al botón
     console.error(`No hay un comando asignado al botón "${button}"`);
   }
 }

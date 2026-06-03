@@ -61,14 +61,9 @@ class Closed implements State {
   private door: AutomaticDoor;
   public name: string;
 
-  constructor(door: AutomaticDoor) {
-    this.door = door;
-    this.name = 'Cerrada';
-  }
-
   open(): void {
     console.log('Abriendo la puerta...');
-    this.door.setState(new Opening(this.door));
+    // TODO: Implementar lógica para colocar el estado en abriendo la puerta (Opening)
   }
 
   close(): void {
@@ -83,9 +78,6 @@ class Opening implements State {
 
   constructor(door: AutomaticDoor) {
     //TODO: asignar door y name = Abriendo
-    this.door = door;
-    this.name = 'Abriendo...';
-
     this.afterOpen();
   }
 
@@ -93,7 +85,7 @@ class Opening implements State {
     await sleep(3000);
 
     console.log('La puerta se ha abierto.');
-    this.door.setState(new Open(this.door));
+    // TODO: Implementar lógica para abrir la puerta (Open)
   }
 
   open(): void {
@@ -112,7 +104,6 @@ class Open implements State {
 
   constructor(door: AutomaticDoor) {
     this.name = 'Abierta';
-    this.door = door;
   }
 
   open(): void {
@@ -121,37 +112,27 @@ class Open implements State {
 
   close(): void {
     console.log('Cerrando la puerta...');
-    this.door.setState(new Closing(this.door));
+    // TODO: Implementar lógica para cerrar la puerta (Closing)
   }
 }
 
 // Estado 4 - Cerrándose
 class Closing implements State {
-  private door: AutomaticDoor;
   public name: string;
 
   constructor(door: AutomaticDoor) {
     this.door = door;
     this.name = 'Cerrándose';
-
-    this.afterClosed();
-  }
-
-  private async afterClosed() {
-    await sleep(3000);
-
-    console.log('La puerta se ha cerrado.');
-    this.door.setState(new Closed(this.door));
   }
 
   open(): void {
     console.log('Detectando movimiento. Abriendo la puerta nuevamente...');
-    this.door.setState(new Opening(this.door));
+    //TODO: Implementar lógica para abrir la puerta (Opening)
   }
 
   close(): void {
     console.log('La puerta se ha cerrado.');
-    this.door.setState(new Closed(this.door));
+    // TODO: Implementar lógica para cerrar la puerta (Closed)
   }
 }
 

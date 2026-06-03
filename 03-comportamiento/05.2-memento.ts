@@ -44,7 +44,8 @@ class DrawingBoard {
 
   // Crear un Memento del estado actual de la pizarra
   save(): DrawingMemento {
-    return new DrawingMemento(this.shapes);
+    // TODO: Implementar el método save para guardar el estado actual
+    throw new Error('Method not implemented.');
   }
 
   // Restaurar el estado de la pizarra desde un Memento
@@ -61,13 +62,13 @@ class History {
   // Guardar un Memento
   // TODO: Implementar push para guardar en la historia
   push(memento: DrawingMemento): void {
-    this.mementos.push(memento);
+    throw new Error('Method not implemented.');
   }
 
   // Recuperar el último Memento
   // TODO: Implementar pop para recuperar el último memento
   pop(): DrawingMemento | undefined {
-    return this.mementos.pop();
+    throw new Error('Method not implemented.');
   }
 }
 
@@ -94,9 +95,6 @@ function main(): void {
   // Deshacer otro cambio
   drawingBoard.restore(history.pop()!);
   drawingBoard.showBoard(); // Mostrar estado después de deshacer nuevamente
-
-  // drawingBoard.restore(history.pop()!);
-  // drawingBoard.showBoard(); // Mostrar estado después de deshacer nuevamente
 }
 
 main();

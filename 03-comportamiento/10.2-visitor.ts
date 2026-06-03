@@ -54,7 +54,8 @@ class Car implements Vehicle {
   }
 
   accept(visitor: Visitor): void {
-    visitor.visitCar(this);
+    // TODO: Implementar el método accept,
+    // que llama al método del visitor correspondiente
   }
 }
 
@@ -77,7 +78,8 @@ class Motorcycle implements Vehicle {
   }
 
   accept(visitor: Visitor): void {
-    visitor.visitMotorcycle(this);
+    // TODO: Implementar el método accept,
+    // que llama al método del visitor correspondiente
   }
 }
 
@@ -106,14 +108,16 @@ class Truck implements Vehicle {
   }
 
   accept(visitor: Visitor): void {
-    visitor.visitTruck(this);
+    // TODO: Implementar el método accept,
+    // que llama al método del visitor correspondiente
   }
 }
 
 // Clase visitante - MaintenanceCostVisitor
 class MaintenanceCostVisitor implements Visitor {
   visitCar(car: Car): void {
-    const cost = car.getKilometers() * 0.1 + (2024 - car.getYear()) * 50;
+    // TODO: Calcular el costo de mantenimiento para el automóvil
+    // cost = Kilómetros recorridos * 0.1 + (2024 - Año de fabricación) * 50
 
     console.log(
       `Costo de mantenimiento para el automóvil: $${cost.toFixed(2)}`
@@ -122,8 +126,7 @@ class MaintenanceCostVisitor implements Visitor {
 
   visitMotorcycle(motorcycle: Motorcycle): void {
     // TODO: Calcular el costo de mantenimiento para la motocicleta
-    const cost =
-      motorcycle.getKilometers() * 0.05 + (2024 - motorcycle.getYear()) * 30;
+    // cost = Kilómetros recorridos * 0.05 + (2024 - Año de fabricación) * 30
 
     console.log(
       `Costo de mantenimiento para la motocicleta: $${cost.toFixed(2)}`
@@ -131,10 +134,8 @@ class MaintenanceCostVisitor implements Visitor {
   }
 
   visitTruck(truck: Truck): void {
-    const cost =
-      truck.getKilometers() * 0.15 +
-      truck.getLoadCapacity() * 20 +
-      (2024 - truck.getYear()) * 100;
+    //TODO: Calcular el costo de mantenimiento para el camión
+    // cost = Kilómetros recorridos * 0.15 + Capacidad de carga * 20 + (2024 - Año de fabricación) * 100
 
     console.log(`Costo de mantenimiento para el camión: $${cost.toFixed(2)}`);
   }
@@ -143,26 +144,29 @@ class MaintenanceCostVisitor implements Visitor {
 // Clase visitante - EmissionCheckVisitor
 class EmissionCheckVisitor implements Visitor {
   visitCar(car: Car): void {
-    const passes = car.getYear() > 2000 && car.getKilometers() < 200_000;
+    // TODO: Verificar si el automóvil cumple con las emisiones
+    // passes = Año de fabricación > 2000 && Kilómetros recorridos < 200_000
     console.log(`Automóvil cumple con emisiones: ${passes ? 'Sí' : 'No'}`);
   }
 
   visitMotorcycle(motorcycle: Motorcycle): void {
-    const passes =
-      motorcycle.getYear() > 2005 && motorcycle.getKilometers() < 100_000;
+    // TODO: Verificar si la motocicleta cumple con las emisiones
+    // passes = Año de fabricación > 2005 && Kilómetros recorridos < 100_000
     console.log(`Motocicleta cumple con emisiones: ${passes ? 'Sí' : 'No'}`);
   }
 
   visitTruck(truck: Truck): void {
-    const passes = truck.getYear() > 2010 && truck.getKilometers() < 300_000;
+    // TODO: Verificar si el camión cumple con las emisiones
+    // passes = Año de fabricación > 2010 && Kilómetros recorridos < 300_000
     console.log(`Camión cumple con emisiones: ${passes ? 'Sí' : 'No'}`);
   }
 }
 
 // ! Código Cliente
+// ! Aquí no deben de haber cambios
 function main(): void {
   const vehicles: Vehicle[] = [
-    new Car(2000, 150_000),
+    new Car(2018, 50_000),
     new Motorcycle(2015, 30_000),
     new Truck(2012, 250_000, 20),
   ];

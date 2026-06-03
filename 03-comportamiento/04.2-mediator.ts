@@ -36,16 +36,12 @@ class ControlTower {
   private airplanes: Airplane[] = [];
 
   // Registrar un avión en la torre de control
-  registerAirplane(airplane: Airplane) {
-    this.airplanes.push(airplane);
-  }
+  // TODO: Implementar el método registerAirplane
+  // registerAirplane(airplane: Airplane)
 
   // Enviar un mensaje de un avión a todos los demás
-  sendMessage(sender: Airplane, message: string): void {
-    this.airplanes
-      .filter((airplane) => airplane !== sender)
-      .forEach((airplane) => airplane.receiveMessage(sender, message));
-  }
+  //TODO: Implementar el método sendMessage
+  // sendMessage(sender: Airplane, message: string): void
 
   // Coordinación de aterrizaje
   requestLanding(sender: Airplane): void {
@@ -79,7 +75,7 @@ class Airplane {
     this.id = id;
     this.controlTower = controlTower;
 
-    controlTower.registerAirplane(this);
+    // TODO: Registrar el avión en la torre de control
   }
 
   getId(): string {
@@ -89,14 +85,15 @@ class Airplane {
   // Solicitar aterrizaje a la torre de control
   requestLanding(): void {
     console.log(`${this.id} solicita permiso para aterrizar.`);
-    this.controlTower.requestLanding(this);
+
+    // TODO: Solicitar aterrizaje a la torre de control
   }
 
   // Solicitar despegue a la torre de control
   requestTakeoff(): void {
     console.log(`${this.id} solicita permiso para despegar.`);
 
-    this.controlTower.requestTakeoff(this);
+    // TODO: Solicitar despegue a la torre de control
   }
 
   // Recibir mensaje de otros aviones

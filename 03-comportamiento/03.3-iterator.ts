@@ -29,19 +29,10 @@ class CardCollection {
   }
 
   //TODO: Implementación del iterador usando Symbol.iterator
-  *[Symbol.iterator](): IterableIterator<Card> {
-    yield* this.cards;
-    // for( const card of this.cards ) {
-    //   yield card;
-    // }
-  }
+  // Symbol.iterator (): IterableIterator<Card>
 
   // TODO: Implementación del iterador usando Generadores
-  *getCard(): IterableIterator<Card> {
-    for (const card of this.cards) {
-      yield card;
-    }
-  }
+  // *getCard(): IterableIterator<Card>
 }
 
 // Código Cliente para probar el iterador
